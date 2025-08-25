@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Панель управления - Мой Блог{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="alert alert-success">
+            <h4>Добро пожаловать, {{ user.username }}!</h4>
+            <p>Вы успешно вошли в систему. Ваш токен действителен до: {{ user.token_expiration }}</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>Информация о пользователе</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Логин:</strong> {{ user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Дата регистрации:</strong> {{ user.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
